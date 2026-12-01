@@ -40,6 +40,7 @@ Ejemplo: `curl -s http://localhost:8081/catalogo-microservicio/api/v1/productos`
 | Documento | Contenido |
 |---|---|
 | **[INFORME_FINAL.md](INFORME_FINAL.md)** | **Informe completo del proyecto: análisis, arquitectura, ejecución, evidencias y conclusiones** |
+| **[INFORME_FINAL.odt](INFORME_FINAL.odt)** | **El mismo informe en formato OpenDocument Text (LibreOffice), con capturas incrustadas** |
 | [docs/01-Arquitectura.md](docs/01-Arquitectura.md) | Arquitectura, decisiones y documentación de cada proceso |
 | [docs/02-CodigoBackend.md](docs/02-CodigoBackend.md) | Explicación línea por línea del backend y la base de datos |
 | [docs/03-CodigoFrontend.md](docs/03-CodigoFrontend.md) | Explicación línea por línea del frontend React |
