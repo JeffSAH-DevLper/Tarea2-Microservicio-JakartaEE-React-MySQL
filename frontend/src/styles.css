@@ -1,0 +1,58 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #14213d;
+  background: #f4f6fb;
+}
+
+body { margin: 0; }
+
+.contenedor { max-width: 860px; margin: 32px auto; padding: 0 16px; }
+
+header h1 { margin-bottom: 4px; color: #1d3557; }
+
+header p { margin: 4px 0; color: #5b6779; }
+
+.endpoint { font-size: 12px; word-break: break-all; }
+
+.aviso {
+  background: #ffe3e3;
+  border: 1px solid #ff8787;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 16px 0;
+}
+
+.estado { margin: 16px 0; font-size: 14px; }
+
+.estado-listo strong { color: #2b8a3e; }
+.estado-cargando strong { color: #e67700; }
+.estado-error strong { color: #c92a2a; }
+
+.formulario { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+
+input {
+  flex: 1 1 150px;
+  padding: 10px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+}
+
+button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #1d3557;
+  color: white;
+  cursor: pointer;
+}
+
+button.secundario { background: #495057; }
+button.peligro { background: #c92a2a; padding: 6px 12px; }
+
+table { width: 100%; border-collapse: collapse; background: white; }
+
+th, td { border: 1px solid #dee2e6; padding: 10px; text-align: left; }
+
+th { background: #e9ecef; }
+
+footer { margin-top: 18px; font-size: 12px; color: #6c757d; }

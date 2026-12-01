@@ -1,0 +1,12 @@
+[
+  {
+    "evento": "request",
+    "metodo": "GET",
+    "url": "http://localhost:8081/catalogo-microservicio/api/v1/productos"
+  },
+  {
+    "evento": "request",
+    "metodo": "GET",
+    "url": "http://localhost:8081/catalogo-microservicio/api/v1/productos"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "evidencias-catalogo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capturas": "node capturas.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.49.1"
+  }
+}

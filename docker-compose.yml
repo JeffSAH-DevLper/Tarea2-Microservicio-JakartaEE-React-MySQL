@@ -1,0 +1,46 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: catalogo-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: db_catalogo_ms
+      MYSQL_USER: catalogo
+      MYSQL_PASSWORD: catalogo
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -prootpass --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 90
+      start_period: 30s
+
+  backend:
+    build: ./backend
+    container_name: catalogo-backend
+    ports:
+      - "8081:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:8080/catalogo-microservicio/api/v1/productos >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+
+  frontend:
+    build: ./frontend
+    container_name: catalogo-frontend
+    environment:
+      VITE_API_URL: http://localhost:8081/catalogo-microservicio/api/v1/productos
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:
