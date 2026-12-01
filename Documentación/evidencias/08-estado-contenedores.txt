@@ -1,7 +1,15 @@
-NAME                IMAGE             COMMAND                  SERVICE    CREATED          STATUS                    PORTS
-catalogo-backend    tarea2-backend    "tini -- /opt/payara…"   backend    5 minutes ago    Up 54 seconds (healthy)   6900/tcp, 0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp
-catalogo-frontend   tarea2-frontend   "docker-entrypoint.s…"   frontend   5 minutes ago    Up 50 seconds               0.0.0.0:5173->5173/tcp, [::]:5173->5173/tcp
-catalogo-mysql      mysql:8.0         "docker-entrypoint.s…"   mysql      5 minutes ago    Up 5 minutes (healthy)     3306/tcp, 33060/tcp
+Verificación local en la PC (docker ps):
+NAME                STATUS                         PORTS
+catalogo-frontend   Up 3 hours                     0.0.0.0:5173->5173/tcp
+catalogo-backend    Up (healthy)                   6900/tcp, 0.0.0.0:8081->8080/tcp
+catalogo-mysql      Up 3 hours (healthy)           3306/tcp, 33060/tcp
+wp-app              Up 4 hours (ajeno al proyecto) 0.0.0.0:8080->80/tcp
+wp-db               Up 4 hours (ajeno al proyecto) 3306/tcp, 33060/tcp
+
+URLs verificadas:
+frontend http://localhost:5173/ → HTTP 200
+API      http://localhost:8081/catalogo-microservicio/api/v1/productos → HTTP 200
+[{"id":1,"nombre":"Laptop Core i7","precio":950.00,"stock":10},{"id":2,"nombre":"Teclado Mecánico","precio":65.50,"stock":25}]
 
 Payara Micro (extracto de docker logs catalogo-backend):
 [INFO] catalogo-microservicio was successfully deployed in 23,039 milliseconds.

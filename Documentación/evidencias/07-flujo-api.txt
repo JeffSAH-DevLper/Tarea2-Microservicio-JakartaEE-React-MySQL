@@ -22,7 +22,7 @@ Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS
 Access-Control-Max-Age: 3600
 4) POST (crear producto de prueba)
 {
-    "id": 3,
+    "id": 6,
     "nombre": "Producto de prueba",
     "precio": 12.34,
     "stock": 7
@@ -42,13 +42,13 @@ Access-Control-Max-Age: 3600
         "stock": 25
     },
     {
-        "id": 3,
+        "id": 6,
         "nombre": "Producto de prueba",
         "precio": 12.34,
         "stock": 7
     }
 ]
-6) DELETE del producto 3
+6) DELETE del producto 6
    HTTP 204
 7) GET final (sin el producto de prueba)
 [
