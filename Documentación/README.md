@@ -39,6 +39,7 @@ Ejemplo: `curl -s http://localhost:8081/catalogo-microservicio/api/v1/productos`
 
 | Documento | Contenido |
 |---|---|
+| **[ESTRUCTURA_Y_EJECUCION.md](ESTRUCTURA_Y_EJECUCION.md)** | **Estructura de carpetas y guía paso a paso para correr el programa** |
 | **[INFORME_FINAL.md](INFORME_FINAL.md)** | **Informe completo del proyecto: análisis, arquitectura, ejecución, evidencias y conclusiones** |
 | **[INFORME_FINAL.odt](INFORME_FINAL.odt)** | **El mismo informe en formato OpenDocument Text (LibreOffice), con capturas incrustadas** |
 | [docs/01-Arquitectura.md](docs/01-Arquitectura.md) | Arquitectura, decisiones y documentación de cada proceso |
