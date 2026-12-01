@@ -3,8 +3,8 @@
 ## 6.1 Cómo ponerlo en ejecución (desde cero)
 
 ```bash
-# 1) Ubicarse en la raíz del repositorio
-cd Tarea2
+# 1) Ubicarse en la carpeta del programa
+cd Tarea2-Microservicio-JakartaEE-React-MySQL/ProgramaMicroservicios
 
 # 2) Construir imágenes y levantar los tres servicios
 docker compose up -d --build
@@ -19,12 +19,12 @@ docker compose ps
 #    http://localhost:5173
 
 # 6) Generar las capturas automáticamente (requiere Chromium en /usr/bin/chromium y Node >= 18)
-npm install --prefix tools
-node tools/capturas.mjs
+npm install --prefix ../Documentación/tools
+node ../Documentación/tools/capturas.mjs
 
 # 7) Prueba de resiliencia
 docker compose stop backend
-node tools/capturas.mjs resiliencia
+node ../Documentación/tools/capturas.mjs resiliencia
 docker compose start backend
 
 # 8) Apagar (opcional; -v borra los datos semilla)

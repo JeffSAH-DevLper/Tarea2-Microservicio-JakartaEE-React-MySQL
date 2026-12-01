@@ -13,10 +13,11 @@ Navegador (React, :5173) ──JSON/HTTP──▶ Payara Micro (Jakarta EE 10, :
 Requisitos: Docker Engine + Docker Compose v2.
 
 ```bash
-docker compose up -d --build     # construye imágenes y levanta MySQL, backend y frontend
-./scripts/verificar.sh           # prueba GET, OPTIONS/CORS, POST y DELETE
-docker compose ps                # estado y healthchecks
-docker compose down -v           # apaga y borra el volumen de MySQL (datos semilla)
+cd ProgramaMicroservicios
+docker compose up -d --build   # construye y levanta MySQL, backend y frontend
+./scripts/verificar.sh         # prueba GET, OPTIONS/CORS, POST y DELETE
+docker compose ps              # estado y healthchecks
+docker compose down -v         # apaga y borra el volumen (datos semilla)
 ```
 
 Abrir: http://localhost:5173 · API: http://localhost:8081/catalogo-microservicio/api/v1/productos
@@ -52,6 +53,7 @@ Las evidencias están en [`evidencias/`](evidencias): catálogo inicial, formula
 ## Prueba de resiliencia
 
 ```bash
+cd ProgramaMicroservicios
 docker compose stop backend
 # recargar http://localhost:5173 → aviso rojo, la interfaz no colapsa
 docker compose start backend
@@ -60,11 +62,16 @@ docker compose start backend
 ## Estructura
 
 ```
-backend/    Microservicio Jakarta EE 10 (WAR) + Payara Micro + datasource JTA
-database/   init.sql: base de datos privada del microservicio
-frontend/   React 18 + Vite 5 (dev server)
-docs/       Documentación didáctica y línea por línea
-scripts/    verificar.sh: flujo de prueba de la API
-tools/      capturas.mjs: generación automatizada de evidencias
-evidencias/ Capturas y registro de peticiones HTTP
+ProgramaMicroservicios/
+  backend/       Microservicio Jakarta EE 10 (WAR) + Payara Micro + datasource JTA
+  database/      init.sql: base de datos privada del microservicio
+  frontend/      React 18 + Vite 5 (dev server)
+  scripts/       verificar.sh: flujo de prueba de la API
+  docker-compose.yml
+
+Documentación/
+  README.md      Este documento
+  docs/          Documentación didáctica y línea por línea
+  evidencias/    Capturas y registro de peticiones HTTP
+  tools/         capturas.mjs: generación automatizada de evidencias
 ```
